@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC Elite HK — Practice Schedule &amp; Locations</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#1a1d24; --line:#2a2e38;
+    --txt:#e8eaed; --muted:#9aa0aa; --accent:#4ea1ff; --chip:#243044;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans HK","PingFang HK",sans-serif;
+    background:var(--bg); color:var(--txt); line-height:1.5;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:32px 20px 64px}
+  header{margin-bottom:28px}
+  h1{font-size:1.55rem; margin:0 0 6px}
+  .sub{color:var(--muted); font-size:.95rem}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; margin:12px 0; display:flex; flex-direction:column; gap:8px;
+    transition:border-color .15s ease;
+  }
+  .card:hover{border-color:var(--accent)}
+  .title{font-weight:600; font-size:1.05rem}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--muted); font-size:.9rem}
+  .chip{background:var(--chip); color:#cfe0ff; padding:2px 10px; border-radius:999px; font-size:.82rem}
+  .venue{font-weight:500; color:var(--txt)}
+  a.search{
+    display:inline-flex; align-items:center; gap:6px; align-self:flex-start;
+    color:var(--accent); text-decoration:none; font-size:.92rem; font-weight:500;
+  }
+  a.search:hover{text-decoration:underline}
+  .tbc{opacity:.6}
+  .tbc .title{color:var(--muted)}
+  footer{margin-top:32px; color:var(--muted); font-size:.82rem; border-top:1px solid var(--line); padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>FC Elite HK — Practice Schedule &amp; Locations</h1>
+    <div class="sub">Tap a location to open its Google search result.</div>
+  </header>
+
+  <div id="list"></div>
+
+  <footer>
+    Venues marked TBC are not yet confirmed. Times shown in HKT.
+  </footer>
+</div>
+
+<script>
+const sessions = [
+  {n:11, team:"City Dragons",       venue:"紅磡市政大廈B",        time:"19:00–21:00", q:"紅磡市政大廈體育館"},
+  {n:11, team:"Rock Lions",         venue:"界限街體育館B",        time:"19:00–21:00", q:"界限街體育館"},
+  {n:12, team:"Rock Lions",         venue:"順利體育館A",          time:"19:00–21:00", q:"順利體育館"},
+  {n:11, team:"Jungle Kings",       venue:"天暉路體育館A",        time:"19:00–21:00", q:"天暉路體育館"},
+  {n:11, team:"Town Warriors",      venue:"源禾路體育館A",        time:"19:00–21:00", q:"源禾路體育館"},
+  {n:11, team:"Urban Highlanders",  venue:"石湖墟遊樂場",         time:"18:00–20:00", q:"石湖墟遊樂場"},
+  {n:12, team:"Harbour Orcas",      venue:"工廠街遊樂場籃球場",   time:"18:00–20:00", q:"工廠街遊樂場籃球場"},
+  {n:12, team:"Jungle Kings",       venue:"兆麟體育館B",          time:"18:00–20:00", q:"兆麟體育館"},
+  {n:11, team:"Sky Walkers",        venue:"荃景圍體育館",         time:"18:00–20:00", q:"荃景圍體育館"},
+  {n:12, team:"Town Warriors",      venue:"馬鞍山體育館B",        time:"19:00–21:00", q:"馬鞍山體育館"},
+  {n:12, team:"Neon Cobras",        venue:"紅磡市政大廈體育館B",  time:"19:00–21:00", q:"紅磡市政大廈體育館"},
+  {n:12, team:"Sky Walkers",        venue:"國瑞路籃球場",         time:"19:00–21:00", q:"國瑞路籃球場"},
+  {n:12, team:"Urban Highlanders",  venue:"和興體育館A",          time:"19:00–21:00", q:"和興體育館"},
+  {n:11, team:"Neon Cobras",        venue:"HH (TBC)",            time:"19:00–21:00", tbc:true},
+  {n:12, team:"City Dragons",       venue:"TBC",                 time:"19:00–21:00", tbc:true},
+];
+
+const list = document.getElementById("list");
+sessions.forEach(s => {
+  const card = document.createElement("div");
+  card.className = "card" + (s.tbc ? " tbc" : "");
+  const link = s.tbc ? "" :
+    `<a class="search" target="_blank" rel="noopener"
+        href="https://www.google.com/search?q=${encodeURIComponent(s.q)}">
+        🔍 ${s.venue} — Google search</a>`;
+  card.innerHTML = `
+    <div class="title">FC Elite HK - Practice ${s.n} (${s.team})</div>
+    <div class="meta">
+      <span class="chip">Practice ${s.n}</span>
+      <span>🕒 ${s.time}</span>
+      <span class="venue">📍 ${s.venue}</span>
+    </div>
+    ${link}`;
+  list.appendChild(card);
+});
+</script>
+</body>
+</html>
